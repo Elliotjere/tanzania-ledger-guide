@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep shared navigation and footer in the root around Outlet, and every content page in a leaf route; this preserves SSR and unique metadata.
+- Store industry and article text as typed structured content with reusable renderers; this permits editorial expansion without duplicating pages.
+- Until delivery credentials exist, enquiries compose an email or open WhatsApp and never report a sent message; this prevents lost leads.

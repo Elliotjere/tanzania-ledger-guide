@@ -1,23 +1,24 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowRight, Check } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Container, CtaBand, Faq } from '@/components/site/Blocks';
+import { Features, IndustryGrid, GuideGrid, ProductVisual, Implementation } from '@/components/site/Content';
+import { seo } from '@/lib/site';
+const faqs = [
+ {q:'Which accounting software is best for a business in Tanzania?',a:'The best fit depends on your transactions, inventory, team, reporting and budget. Zoho Books is a strong cloud option for many growing businesses; QuickBooks, Tally Prime or an ERP may suit other requirements. Compare them using your actual workflows.'},
+ {q:'Can Zoho Books work with Tanzanian Shillings?',a:'Zoho Books supports TZS as a base currency. If you trade in other currencies, confirm multi-currency availability in your selected plan and agree how exchange rates will be managed.'},
+ {q:'Does accounting software replace an EFD or VFD?',a:'No. An accounting invoice is not automatically a TRA fiscal receipt. You need a compliant EFD/VFD process, or a separately verified integration, alongside your accounting records.'},
+ {q:'Can StellarTech help us move from Excel?',a:'Yes. We can help review your existing records, configure a chart of accounts, migrate agreed data and opening balances, and train your team. Scope is agreed before a quotation.'},
+];
+export const Route = createFileRoute('/')({head:()=>seo({path:'/',title:'Accounting Software in Tanzania | Zoho Books & Local Support',description:'Choose accounting software for your Tanzanian business. Explore Zoho Books, compare options and get implementation, training and support from StellarTech.'}),component:Home});
+function Home(){return <>
+<section className="overflow-hidden border-b"><Container className="pt-10 text-center md:pt-14"><p className="text-sm font-semibold text-primary">BETTER BOOKS. BETTER BUSINESS.</p><h1 className="mx-auto mt-4 max-w-4xl text-4xl font-bold md:text-5xl">Accounting software<br className="hidden sm:block"/> for businesses in <span className="text-primary">Tanzania.</span></h1><p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">Know what you earn. See what you owe. Make your next move with confidence. Find the right accounting system, with local help from StellarTech.</p><div className="mt-7 flex flex-wrap justify-center gap-3"><Button asChild size="lg" className="h-auto whitespace-normal py-3"><Link to="/contact">Request a Free Consultation <ArrowRight/></Link></Button><Button asChild size="lg" variant="outline" className="h-auto py-3"><Link to="/zoho-books">Explore Zoho Books</Link></Button></div><p className="mt-5 text-sm text-muted-foreground">Implementation · Data migration · Training · Ongoing support</p><div className="mx-auto mt-9 max-w-3xl pb-7"><ProductVisual/></div></Container></section>
+<section className="border-b bg-muted py-7"><Container className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-sm font-semibold">{['TZS & multi-currency accounting','Your accountant, connected','Local implementation support'].map(t=><span key={t} className="flex items-center gap-2"><Check className="size-4 text-success"/>{t}</span>)}</Container></section>
+<Features/>
+<section className="bg-secondary py-16"><Container className="grid items-center gap-12 lg:grid-cols-2"><div><p className="text-sm font-semibold text-primary">OUR FEATURED SOLUTION</p><h2 className="mt-3 text-4xl font-bold">Meet Zoho Books.</h2><p className="mt-5 text-lg">Cloud accounting that keeps your everyday business connected.</p><p className="mt-4 text-muted-foreground">Invoicing, expenses, banking and financial reports — in a single system your team can access from Dar es Salaam, Arusha, Mwanza or wherever work takes them.</p><p className="mt-4 text-muted-foreground">We help you choose the right plan and configure it for your business. Specialist operations may need additional tools.</p><Button asChild variant="link" className="mt-5 px-0"><Link to="/zoho-books">Discover Zoho Books <ArrowRight/></Link></Button></div><ProductVisual invoice/></Container></section>
+<section className="py-16"><Container><div className="mb-9 flex flex-wrap items-end justify-between gap-5"><div><p className="text-sm font-semibold text-primary">BUILT AROUND HOW YOU WORK</p><h2 className="mt-3 text-3xl font-bold">Different industries. Different needs.</h2></div><Link to="/industries" className="text-sm font-semibold text-primary">Explore all industries →</Link></div><IndustryGrid limit={6}/></Container></section>
+<Implementation/>
+<section className="py-16"><Container className="grid gap-12 lg:grid-cols-2"><div><h2 className="text-3xl font-bold">Choose on fit, not on a feature list.</h2><p className="mt-4 text-muted-foreground">Compare Zoho Books, QuickBooks and Tally Prime on the things that affect your daily work: access, inventory, reporting, support and total cost.</p><Button asChild variant="outline" className="mt-5"><Link to="/accounting-software-comparison">Compare accounting software <ArrowRight/></Link></Button></div><div className="border-l-4 border-primary pl-6"><h2 className="text-2xl font-bold">A note on TRA requirements</h2><p className="mt-4 text-muted-foreground">Accurate accounts support tax reporting. They do not replace fiscal receipts or professional tax advice. Confirm your EFD/VFD process and current obligations before you go live.</p><Link to="/blog/$slug" params={{slug:'tra-compliance-accounting-software'}} className="mt-4 inline-block font-semibold text-primary">Read our TRA considerations guide →</Link></div></Container></section>
+<section className="border-y bg-muted py-16"><Container><h2 className="mb-9 text-3xl font-bold">Make a more informed decision.</h2><GuideGrid slugs={['best-accounting-software-tanzania','zoho-books-tanzania-guide','how-to-choose-accounting-software-tanzania']}/></Container></section>
+<Faq items={faqs}/><CtaBand/>
+</>}

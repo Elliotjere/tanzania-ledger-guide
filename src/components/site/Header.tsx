@@ -4,6 +4,7 @@ import { COMPANY } from "@/lib/site";
 import { industries } from "@/content/industries";
 import { track } from "@/lib/track";
 import { Logo } from "./Logo";
+import { Button } from "@/components/ui/button";
 
 const nav = [
   { to: "/zoho-books", label: "Zoho Books" },
@@ -18,7 +19,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm">
       <div className="hidden border-b bg-muted text-sm text-muted-foreground md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5">
-          <p>Zoho Books implementation, training and support in Tanzania — by {COMPANY.name}, Dar es Salaam</p>
+          <p className="max-w-[55%] text-xs xl:text-sm">Zoho Books implementation & support in Tanzania · By {COMPANY.name}</p>
           <div className="flex items-center gap-5">
             <a href={`tel:${COMPANY.phoneE164}`} onClick={() => track("phone_click", { location: "topbar" })} className="inline-flex items-center gap-1.5 hover:text-primary">
               <Phone className="size-3.5" aria-hidden /> {COMPANY.phoneDisplay}
@@ -55,10 +56,10 @@ export function Header() {
           ))}
         </nav>
         <div className="hidden items-center gap-3 lg:flex">
-          <Link to="/contact" search={{ intent: "demo" }} className="text-[15px] font-medium text-primary hover:underline">Request a demo</Link>
-          <Link to="/contact" className="rounded-md bg-primary px-4 py-2 text-[15px] font-semibold text-primary-foreground hover:bg-primary/90">Free consultation</Link>
+          <Button asChild variant="link"><Link to="/contact" search={{ intent: "demo" }} onClick={() => track("demo_request", { location: "header" })}>Request a demo</Link></Button>
+          <Button asChild><Link to="/contact">Free consultation</Link></Button>
         </div>
-        <details className="relative lg:hidden">
+        <details className="relative lg:hidden" onClick={(event) => { if ((event.target as HTMLElement).closest("a")) event.currentTarget.open = false; }}>
           <summary aria-label="Open menu" className="rounded-md border p-2"><Menu className="size-5" aria-hidden /></summary>
           <div className="absolute right-0 top-12 w-72 rounded-lg border bg-popover p-3 shadow-lg">
             <ul className="space-y-1">
