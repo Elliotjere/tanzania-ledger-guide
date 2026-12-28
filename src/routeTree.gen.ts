@@ -16,6 +16,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EditorialStandardsRouteImport } from './routes/editorial-standards'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ZohoBooksRouteImport } from './routes/zoho-books'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -59,6 +60,11 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/editorial-standards': typeof EditorialStandardsRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/zoho-books': typeof ZohoBooksRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByTo {
   '/editorial-standards': typeof EditorialStandardsRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/zoho-books': typeof ZohoBooksRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -129,6 +137,7 @@ export interface FileRoutesById {
   '/editorial-standards': typeof EditorialStandardsRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/zoho-books': typeof ZohoBooksRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -146,6 +155,7 @@ export interface FileRouteTypes {
     | '/editorial-standards'
     | '/pricing'
     | '/privacy-policy'
+    | '/sitemap.xml'
     | '/terms'
     | '/zoho-books'
     | '/blog/$slug'
@@ -161,6 +171,7 @@ export interface FileRouteTypes {
     | '/editorial-standards'
     | '/pricing'
     | '/privacy-policy'
+    | '/sitemap.xml'
     | '/terms'
     | '/zoho-books'
     | '/blog/$slug'
@@ -176,6 +187,7 @@ export interface FileRouteTypes {
     | '/editorial-standards'
     | '/pricing'
     | '/privacy-policy'
+    | '/sitemap.xml'
     | '/terms'
     | '/zoho-books'
     | '/blog/$slug'
@@ -192,6 +204,7 @@ export interface RootRouteChildren {
   EditorialStandardsRoute: typeof EditorialStandardsRoute
   PricingRoute: typeof PricingRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   ZohoBooksRoute: typeof ZohoBooksRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -251,6 +264,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -304,6 +324,7 @@ const rootRouteChildren: RootRouteChildren = {
   EditorialStandardsRoute: EditorialStandardsRoute,
   PricingRoute: PricingRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   ZohoBooksRoute: ZohoBooksRoute,
   BlogSlugRoute: BlogSlugRoute,

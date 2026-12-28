@@ -49,7 +49,7 @@ export function LegalPage({
               <h2 className="text-lg font-bold text-navy">Questions about this page?</h2>
               <p className="mt-2 text-[15px] text-muted-foreground">
                 Email <a href={`mailto:${COMPANY.email}`} className="font-semibold text-primary">{COMPANY.email}</a>, call {COMPANY.phoneDisplay}, or{" "}
-                <Link to="/contact" className="font-semibold text-primary">use the contact form</Link>.
+                <Link to="/contact/" className="font-semibold text-primary">use the contact form</Link>.
               </p>
             </div>
           </div>

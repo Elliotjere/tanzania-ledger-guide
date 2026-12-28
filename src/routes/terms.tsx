@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage } from "@/components/site/Legal";
 import { COMPANY, seo } from "@/lib/site";
 
-export const Route = createFileRoute("/terms")({
+export const Route = createFileRoute("/terms")({ staticData: { sitemap: true },
   head: () => seo({
     path: "/terms/",
     title: "Terms of Use | Accounting Software Tanzania",

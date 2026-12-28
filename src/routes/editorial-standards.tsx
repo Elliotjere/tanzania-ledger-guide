@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage } from "@/components/site/Legal";
 import { COMPANY, seo } from "@/lib/site";
 
-export const Route = createFileRoute("/editorial-standards")({
+export const Route = createFileRoute("/editorial-standards")({ staticData: { sitemap: true },
   head: () => seo({
     path: "/editorial-standards/",
     title: "Editorial Standards | Accounting Software Tanzania",

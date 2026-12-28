@@ -35,7 +35,7 @@ export function Faq({ items, heading = "Frequently asked questions" }: { items: 
       <Container className="grid gap-10 lg:grid-cols-[1fr_2fr]">
         <div>
           <h2 id="faq-heading" className="text-3xl font-bold text-navy">{heading}</h2>
-          <p className="mt-3 text-muted-foreground">Can't find your question? <Link to="/contact" className="text-primary underline underline-offset-2">Ask a consultant</Link> at StellarTech.</p>
+          <p className="mt-3 text-muted-foreground">Can't find your question? <Link to="/contact/" className="text-primary underline underline-offset-2">Ask a consultant</Link> at StellarTech.</p>
         </div>
         <div className="divide-y border-y">
           {items.map((f) => (
@@ -62,7 +62,7 @@ export function CtaBand({ title = "Not sure which accounting software fits your 
           <p className="mt-3 text-navy-muted">{text}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Button asChild className="h-auto whitespace-normal px-5 py-3"><Link to="/contact" search={intent ? { intent } : {}}>{primary}</Link></Button>
+          <Button asChild className="h-auto whitespace-normal px-5 py-3"><Link to="/contact/" search={intent ? { intent } : {}}>{primary}</Link></Button>
           <a href={COMPANY.whatsapp} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { location: "cta_band" })} className="rounded-md border border-navy-muted/40 px-5 py-3 font-semibold text-navy-foreground hover:bg-navy-foreground/10">WhatsApp {COMPANY.phoneDisplay}</a>
         </div>
       </Container>
@@ -74,7 +74,7 @@ export function InlineCta({ text, label = "Talk to a consultant", intent }: { te
   return (
     <div className="my-8 flex flex-col gap-4 rounded-lg border border-primary/20 bg-accent p-6 sm:flex-row sm:items-center sm:justify-between">
       <p className="font-medium text-navy">{text}</p>
-      <Button asChild className="h-auto whitespace-normal py-2.5"><Link to="/contact" search={intent ? { intent } : {}}>{label}</Link></Button>
+      <Button asChild className="h-auto whitespace-normal py-2.5"><Link to="/contact/" search={intent ? { intent } : {}}>{label}</Link></Button>
     </div>
   );
 }

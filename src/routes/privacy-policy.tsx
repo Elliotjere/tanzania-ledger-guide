@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage } from "@/components/site/Legal";
 import { COMPANY, seo } from "@/lib/site";
 
-export const Route = createFileRoute("/privacy-policy")({
+export const Route = createFileRoute("/privacy-policy")({ staticData: { sitemap: true },
   head: () => seo({
     path: "/privacy-policy/",
     title: "Privacy Policy | Accounting Software Tanzania",

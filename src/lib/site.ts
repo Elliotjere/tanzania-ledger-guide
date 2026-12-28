@@ -59,9 +59,13 @@ type SeoInput = {
   type?: string;
   jsonLd?: object[];
   noindex?: boolean;
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
 };
 
-export function seo({ path, title, description, type = "website", jsonLd = [], noindex }: SeoInput) {
+export function seo({ path, title, description, type = "website", jsonLd = [], noindex, image, imageAlt, imageWidth = 1200, imageHeight = 800 }: SeoInput) {
   const url = absUrl(path);
   const pageLd = {
     "@context": "https://schema.org",
@@ -88,6 +92,14 @@ export function seo({ path, title, description, type = "website", jsonLd = [], n
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
+      ...(image ? [
+        { property: "og:image", content: image },
+        { property: "og:image:alt", content: imageAlt ?? title },
+        { property: "og:image:width", content: String(imageWidth) },
+        { property: "og:image:height", content: String(imageHeight) },
+        { name: "twitter:image", content: image },
+        { name: "twitter:image:alt", content: imageAlt ?? title },
+      ] : []),
     ],
     links: [{ rel: "canonical", href: url }],
     scripts: [pageLd, ...jsonLd].map((j) => ({
