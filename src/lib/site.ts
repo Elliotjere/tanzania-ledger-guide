@@ -7,9 +7,9 @@ export const COMPANY = {
   name: "StellarTech",
   url: "https://stellartech.co.tz",
   email: "info@stellartech.co.tz",
-  phoneDisplay: "+255 748 281 617",
-  phoneE164: "+255748281617",
-  whatsapp: "https://wa.me/255748281617",
+  phoneDisplay: "+255 723 451 650",
+  phoneE164: "+255723451650",
+  whatsapp: "https://wa.me/255723451650",
   city: "Dar es Salaam",
   country: "Tanzania",
 };
