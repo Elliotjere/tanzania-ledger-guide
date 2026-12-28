@@ -12,7 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountingSoftwareComparisonRouteImport } from './routes/accounting-software-comparison'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EditorialStandardsRouteImport } from './routes/editorial-standards'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ZohoBooksRouteImport } from './routes/zoho-books'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -35,9 +39,29 @@ const AccountingSoftwareComparisonRoute =
     path: '/accounting-software-comparison',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditorialStandardsRoute = EditorialStandardsRouteImport.update({
+  id: '/editorial-standards',
+  path: '/editorial-standards',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ZohoBooksRoute = ZohoBooksRouteImport.update({
@@ -70,7 +94,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accounting-software-comparison': typeof AccountingSoftwareComparisonRoute
+  '/contact': typeof ContactRoute
+  '/editorial-standards': typeof EditorialStandardsRoute
   '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms': typeof TermsRoute
   '/zoho-books': typeof ZohoBooksRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
@@ -81,7 +109,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accounting-software-comparison': typeof AccountingSoftwareComparisonRoute
+  '/contact': typeof ContactRoute
+  '/editorial-standards': typeof EditorialStandardsRoute
   '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms': typeof TermsRoute
   '/zoho-books': typeof ZohoBooksRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
@@ -93,7 +125,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accounting-software-comparison': typeof AccountingSoftwareComparisonRoute
+  '/contact': typeof ContactRoute
+  '/editorial-standards': typeof EditorialStandardsRoute
   '/pricing': typeof PricingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/terms': typeof TermsRoute
   '/zoho-books': typeof ZohoBooksRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/industries/$slug': typeof IndustriesSlugRoute
@@ -106,7 +142,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accounting-software-comparison'
+    | '/contact'
+    | '/editorial-standards'
     | '/pricing'
+    | '/privacy-policy'
+    | '/terms'
     | '/zoho-books'
     | '/blog/$slug'
     | '/industries/$slug'
@@ -117,7 +157,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accounting-software-comparison'
+    | '/contact'
+    | '/editorial-standards'
     | '/pricing'
+    | '/privacy-policy'
+    | '/terms'
     | '/zoho-books'
     | '/blog/$slug'
     | '/industries/$slug'
@@ -128,7 +172,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accounting-software-comparison'
+    | '/contact'
+    | '/editorial-standards'
     | '/pricing'
+    | '/privacy-policy'
+    | '/terms'
     | '/zoho-books'
     | '/blog/$slug'
     | '/industries/$slug'
@@ -140,7 +188,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccountingSoftwareComparisonRoute: typeof AccountingSoftwareComparisonRoute
+  ContactRoute: typeof ContactRoute
+  EditorialStandardsRoute: typeof EditorialStandardsRoute
   PricingRoute: typeof PricingRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  TermsRoute: typeof TermsRoute
   ZohoBooksRoute: typeof ZohoBooksRoute
   BlogSlugRoute: typeof BlogSlugRoute
   IndustriesSlugRoute: typeof IndustriesSlugRoute
@@ -171,11 +223,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountingSoftwareComparisonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editorial-standards': {
+      id: '/editorial-standards'
+      path: '/editorial-standards'
+      fullPath: '/editorial-standards'
+      preLoaderRoute: typeof EditorialStandardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
       fullPath: '/pricing'
       preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/zoho-books': {
@@ -220,7 +300,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccountingSoftwareComparisonRoute: AccountingSoftwareComparisonRoute,
+  ContactRoute: ContactRoute,
+  EditorialStandardsRoute: EditorialStandardsRoute,
   PricingRoute: PricingRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  TermsRoute: TermsRoute,
   ZohoBooksRoute: ZohoBooksRoute,
   BlogSlugRoute: BlogSlugRoute,
   IndustriesSlugRoute: IndustriesSlugRoute,

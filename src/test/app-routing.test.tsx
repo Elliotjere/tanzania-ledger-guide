@@ -14,4 +14,25 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches every page the header and footer link to", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    for (const path of [
+      "/contact",
+      "/privacy-policy",
+      "/terms",
+      "/editorial-standards",
+      "/zoho-books",
+      "/accounting-software-comparison",
+      "/pricing",
+      "/blog",
+      "/about",
+      "/industries",
+    ]) {
+      const matches = router.matchRoutes(path);
+
+      expect(matches.at(-1)?.routeId, path).not.toBe(rootRouteId);
+    }
+  });
 });
